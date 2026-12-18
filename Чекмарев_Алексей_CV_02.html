@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чекмарев Алексей — IT-лидер / Product Owner — Резюме</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-text: #1d1d1f;
+            --color-text-secondary: #6e6e73;
+            --color-text-tertiary: #86868b;
+            --color-bg: #ffffff;
+            --color-bg-secondary: #f5f5f7;
+            --color-accent: #0071e3;
+            --color-accent-light: #e8f2ff;
+            --color-border: #d2d2d7;
+            --color-card-bg: #ffffff;
+            --color-card-border: #e5e5ea;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-text: #f5f5f7;
+                --color-text-secondary: #aeaeb2;
+                --color-text-tertiary: #8e8e93;
+                --color-bg: #000000;
+                --color-bg-secondary: #1c1c1e;
+                --color-accent: #0a84ff;
+                --color-accent-light: #1c3a5e;
+                --color-border: #38383a;
+                --color-card-bg: #1c1c1e;
+                --color-card-border: #2c2c2e;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        header {
+            margin-bottom: 60px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .header-photo {
+            flex-shrink: 0;
+            width: 210px;
+            height: 210px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 40px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            color: var(--color-text);
+        }
+
+        .subtitle {
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--color-text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            font-size: 15px;
+            color: var(--color-text-tertiary);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .contact-item a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            margin-bottom: 56px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: -0.3px;
+        }
+
+        .summary {
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--color-text-secondary);
+        }
+
+        .experience-item {
+            margin-bottom: 40px;
+            padding: 24px;
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-card-border);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .experience-header {
+            margin-bottom: 16px;
+        }
+
+        .experience-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .experience-meta {
+            font-size: 15px;
+            color: var(--color-text-tertiary);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .experience-period {
+            font-family: 'SF Mono', 'Menlo', 'Courier New', monospace;
+            font-size: 14px;
+            color: var(--color-text-tertiary);
+        }
+
+        .experience-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-text-secondary);
+        }
+
+        .experience-description ul {
+            margin-top: 12px;
+            padding-left: 20px;
+        }
+
+        .experience-description li {
+            margin-bottom: 8px;
+        }
+
+        .metrics {
+            display: inline-block;
+            background: var(--color-accent-light);
+            color: var(--color-accent);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .skills-grid {
+            display: grid;
+            gap: 32px;
+        }
+
+        .skill-category {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skill-category-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            white-space: nowrap;
+        }
+
+        .education-item,
+        .certification-item {
+            margin-bottom: 16px;
+        }
+
+        .education-title,
+        .certification-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .education-meta,
+        .certification-meta {
+            font-size: 15px;
+            color: var(--color-text-tertiary);
+        }
+
+        .languages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .language-item {
+            font-size: 15px;
+        }
+
+        .language-name {
+            font-weight: 500;
+        }
+
+        .language-level {
+            color: var(--color-text-tertiary);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 24px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 20px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .contact-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                padding: 20px;
+                max-width: 100%;
+            }
+
+            .experience-item {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            section {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Чекмарев Алексей Николаевич</h1>
+                <div class="subtitle">IT-лидер · Product Owner · Project Manager</div>
+                <div class="contact-row">
+                    <div class="contact-item">📍 Москва</div>
+                    <div class="contact-item">📞 +7 964 538-20-73</div>
+                    <div class="contact-item">
+                        ✉️ <a href="mailto:aleksey.chekmarev@gmail.com">aleksey.chekmarev@gmail.com</a>
+                    </div>
+                    <div class="contact-item">💬 @AlexeiChekmarev</div>
+                </div>
+            </div>
+            <img src="photo.png" alt="Чекмарев Алексей" class="header-photo">
+        </header>
+
+        <main>
+            <section>
+                <h2>Профиль</h2>
+                <div class="summary">
+                    IT-лидер прошедший путь от разработчика и системного аналитика до владельца продукта и руководителя направления, более 12 лет в проектном и продуктовом управлении, выведено в эксплуатацию две платформы: триггерные коммуникации в ВымпелКом и IoT в кредитном мониторинге Сбер CIB. Специализируюсь на построении продуктов и команд на стыке данных, целевого маркетинга и рекомендательных систем. Ключевая суперсила — превращать технически сложные задачи в работающие бизнес-решения: от идеи до внедрения в эксплуатацию с Impact в сотни миллионов рублей. 
+                </div>
+            </section>
+
+            <section>
+                <h2>Опыт работы</h2>
+
+                <article class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Руководитель направления</div>
+                        <div class="experience-meta">
+                            <span class="experience-period">08.2025 — н.в.</span>
+                            <span>ПАО «Сбербанк России» · Москва</span>
+                        </div>
+                    </div>
+                    <div class="experience-description">
+                        <p>Трайб SberNBA · Управление ИТ «Развитие платформы рекомендаций и коммуникаций с клиентом» · Департамент данных и общих сервисов ИТ B2C</p>
+                        <ul>
+                            <li>Команда: кластер 9 инженерных команд, матричное руководство через стримлидов </li>
+                            <li>Проведена декомпозиция монолита SberNBA: выделены функциональные области для повышения скорости поставки изменений и надёжности системы (снижение T2M до 30 дней)</li>
+                            <li>PoC решения мультиагентной системы Gen AI целевого маркетинга, подход segment of one с формированием предложений индивидуально для каждого клиента</li>
+                            <li>Спроектирована архитектура подсистемы Pull-коммуникаций</li>
+                            <li>Сформирован roadmap проекта — от разработки до ввода в эксплуатацию</li>
+                            <li>Собрана и запущена команда под проект</li>
+                        </ul>
+                        <p style="margin-top: 12px;"><strong>Стек:</strong> Java, Kafka, Pangoline, DistributedDB</p>
+                    </div>
+                </article>
+
+                <article class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Product Owner / Project Manager</div>
+                        <div class="experience-meta">
+                            <span class="experience-period">11.2015 — 08.2025</span>
+                            <span>Лига Цифровой Экономики · 9 лет 10 мес.</span>
+                        </div>
+                    </div>
+                    <div class="experience-description">
+                        <p>ООО «Инлексис», ООО «АКБ», ООО «Р.Т Решения», ООО «ЭйТи Консалтинг» — в составе группы</p>
+                        
+                        <p style="margin-top: 16px;"><strong>Проект 1 · Сбер, B2B. Цифровой кредитный мониторинг</strong></p>
+                        <ul>
+                            <li>Команда 9 человек (Senior Java, 2× Java Backend, Front-end React, SA, QA, DE, DS, DevOps), собрана с нуля</li>
+                            <li>Бюджет проекта: до 110 млн руб/год
+                            <li>Спроектирована архитектура и собрана команда разработки</li>
+                            <li>Реализована и внедрена подсистема поставки данных ОФД/ЭДО в банк</li>
+                            <li>Построены ETL-процессы и витрины бизнес-показателей</li>
+                            <li>Разработаны BI QlikView-дашборды для бизнес-пользователей</li>
+                            <li><strong>Результат:</strong> система внедрена в эксплуатацию, более 1500 компаний ритейла поставлены на online мониторинг, снижение ожидаемых потерь до 10%
+                        </ul>
+
+                        <p style="margin-top: 16px;"><strong>Проект 2 · Сбер, B2C. SberProfile</strong></p>
+                        <ul>
+                            <li>Команда 6 человек (Senior Java, Java Backend, Front-end React, SA, QA, DevOps), собрана с нуля</li>
+                            <li>Спроектирована архитектура высоко-нагруженных сервисов</li>
+                            <li><span class="metrics">10 сервисов, 2000 RPS</span> суммарная нагрузка</li>
+                            <li>Реализованы и внедрены сервисы SberProfile для поставки данных продуктового профиля</li>
+                            <li><strong>Результат:</strong> выполнен перевод процессов массового зачисления на надёжные сервисы поставки данных по продуктам розничных клиентов</li>
+                        </ul>
+
+                        <p style="margin-top: 16px;"><strong>Проект 3 · Теле2, B2C. Целевой маркетинг</strong></p>
+                        <ul>
+                            <li>Команда 6 человек (2× Java Backend, Designer, Front-end React, QA), собрана с нуля</li>
+                            <li>Спроектирована архитектура и собрана команда разработки</li>
+                            <li>Реализована и внедрена подсистема интеграции с SMS-Gateway</li>
+                            <li>Разработано рабочее место администратора для планирования и управления SMS-рассылками</li>
+                            <li><strong>Результат:</strong> в целевом маркетинге Теле2 появился инструмент управления SMS-рассылками</li>
+                        </ul>
+
+                        <p style="margin-top: 12px;"><strong>Стек:</strong> Java, Kafka, REST, JSON, OAuth2.0, mTLS/HTTPS</p>
+                    </div>
+                </article>
+
+                <article class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Системный аналитик → Эксперт → Владелец продукта</div>
+                        <div class="experience-meta">
+                            <span class="experience-period">09.2010 — 10.2015</span>
+                            <span>ПАО «ВымпелКом» · Москва · 5 лет 1 мес.</span>
+                        </div>
+                    </div>
+                    <div class="experience-description">
+                        <p><strong>Поворотный момент:</strong> завершение тендера и выбор поставщика решения потребовали курирования проекта внутренней разработки платформы. Переход от аналитики к владению продуктом.</p>
+                        <p style="margin-top: 12px;">Департамент целевого маркетинга (CVM) · Развитие системы Campaign Management. Задача: перевести коммуникации с клиентами на событийную модель (event-based).</p>
+                        <ul>
+                            <li>Бюджет платформы: <span class="metrics">~150 млн руб/год</span></li>
+                            <li>Дополнительная выручка от внедрения: <span class="metrics">~800 млн руб/год</span></li>
+                            <li>Разработан маркетинговый план внедрения event-based-коммуникаций</li>
+                            <li>Рассчитан бизнес-кейс проекта</li>
+                            <li>Сформулированы требования на реализацию модуля</li>
+                            <li>Организован контроль приёмки и внедрения, запуск кампаний на новой модели</li>
+                            <li><strong>Результат:</strong> реализован и запущен в эксплуатацию модуль online коммуникаций</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Инженер → Ведущий инженер-программист</div>
+                        <div class="experience-meta">
+                            <span class="experience-period">09.2006 — 09.2008</span>
+                            <span>АО «НПП ОПТЭКС» (холдинг «Роскосмос») · Москва · 2 года</span>
+                        </div>
+                    </div>
+                    <div class="experience-description">
+                        <ul>
+                            <li>Спроектировал и разработал Windows приложение, преобразующее снимки аппаратов Дистанционного зондирования Земли в качественные, готовые для коммерческой поставки изображения</li>
+                            <li>Ключевая функциональность для пользователей: автоматизированная сшивка, устранение блуминга, автосветокоррекция, выравнивание</li>
+                            <li>Приложение принято, тиражировано и установлено на рабочие места</li>
+                        </ul>
+                        <p style="margin-top: 12px;"><strong>Стек:</strong> C++, библиотеки STL, MFC</p>
+                    </div>
+                </article>
+            </section>
+
+            <section>
+                <h2>Компетенции</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <div class="skill-category-title">Продукт</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Product Owner</span>
+                            <span class="skill-tag">Product Manager</span>
+                            <span class="skill-tag">Discovery</span>
+                            <span class="skill-tag">CustDev</span>
+                            <span class="skill-tag">Roadmap</span>
+                            <span class="skill-tag">Backlog</span>
+                            <span class="skill-tag">Бизнес-кейсы</span>
+                            <span class="skill-tag">Целевой маркетинг</span>
+                            <span class="skill-tag">CVM</span>
+                            <span class="skill-tag">Event-based-коммуникации</span>
+                            <span class="skill-tag">Рекомендательные системы</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Проекты и методологии</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Project Manager</span>
+                            <span class="skill-tag">Agile</span>
+                            <span class="skill-tag">Scrum</span>
+                            <span class="skill-tag">Kanban</span>
+                            <span class="skill-tag">Управление рисками</span>
+                            <span class="skill-tag">Сроки</span>
+                            <span class="skill-tag">Приёмка и внедрение</span>
+                            <span class="skill-tag">Релизный цикл</span>
+                            <span class="skill-tag">Стейкхолдер-менеджмент</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Лидерство в IT</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Формирование команд</span>
+                            <span class="skill-tag">Найм (Java, React, SA, QA, DE, DS, DevOps)</span>
+                            <span class="skill-tag">Матричное руководство</span>
+                            <span class="skill-tag">Архитектура</span>
+                            <span class="skill-tag">Декомпозиция монолитов</span>
+                            <span class="skill-tag">PDLC/SDLC</span>
+                            <span class="skill-tag">AI SDLC</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Инструменты и технологии</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Jira</span>
+                            <span class="skill-tag">Confluence</span>
+                            <span class="skill-tag">QlikView</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">ETL</span>
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">DWH</span>
+                            <span class="skill-tag">BI</span>
+                            <span class="skill-tag">Kafka</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Образование</h2>
+                <div class="education-item">
+                    <div class="education-title">Московский государственный институт электронной техники (технический университет)</div>
+                    <div class="education-meta">Прикладная математика · инженер-математик · очное · 2008</div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Сертификации и курсы</h2>
+                <div class="certification-item">
+                    <div class="certification-title">Компания CQJ: Объектно-ориентированное программирование на C++</div>
+                </div>
+                <div class="certification-item">
+                    <div class="certification-title">AT Consulting: Управление рисками в проекте (на основе стандарта PMI PMBOK Guide 6th)</div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Языки</h2>
+                <div class="languages">
+                    <div class="language-item">
+                        <span class="language-name">Русский</span> <span class="language-level">· родной</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="language-name">Английский</span> <span class="language-level">· B1 · читаю профессиональную литературу, прохожу интервью</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
